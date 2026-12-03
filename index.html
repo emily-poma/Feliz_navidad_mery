@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24 Días Contigo, MeryFusi ✨ | Navidad en Familia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Indicador de Modo Vista Previa (oculto por defecto) -->
+    <div id="preview-badge" class="preview-badge hidden">
+        🔓 Modo Vista Previa Activo (Todos los días desbloqueados para Emily)
+    </div>
+
+    <header class="hero">
+        <div class="star-trigger" id="secret-trigger" title="Estrella navideña">✦</div>
+        <p class="subtitle">Para María • MeryFusi y Fer ✨</p>
+        <h1>24 Días con Mi Confidente, <span>Mery</span></h1>
+        <p class="intro-text">
+            Mi refugio, mi cómplice de secretos, la bella durmiente de la casa y una de las personas 
+            más hermosas por dentro y por fuera. Abre una ventanita cada día de diciembre y déjame tu respuesta.
+        </p>
+
+        <div class="status-bar">
+            <div class="progress-box">
+                <span id="progress-text">0 / 24 días descubiertos</span>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+            <div class="countdown-box" id="countdown-box">
+                Calculando tiempo mágico...
+            </div>
+        </div>
+    </header>
+
+    <main class="calendar-container">
+        <div class="calendar-grid" id="calendar-grid">
+            <!-- Las 24 puertas se generan dinámicamente -->
+        </div>
+    </main>
+
+    <!-- Modal / Carta interactiva -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-card" id="modal-card">
+            <button class="close-btn" id="close-modal" aria-label="Cerrar">&times;</button>
+            
+            <div class="modal-header">
+                <span class="day-badge" id="modal-day-badge">DÍA 1</span>
+                <span class="category-tag" id="modal-category">Confidentes</span>
+                <h2 id="modal-title">Título del día</h2>
+            </div>
+
+            <div class="modal-body">
+                <div class="polaroid-frame hidden" id="polaroid-container">
+                    <img id="modal-photo" src="" alt="Recuerdo con María">
+                    <p class="polaroid-caption" id="modal-photo-caption"></p>
+                </div>
+
+                <div class="letter-content" id="modal-message"></div>
+                
+                <div class="quote-box hidden" id="modal-quote"></div>
+            </div>
+
+            <!-- Sección para que María responda y llegue al correo de Emily -->
+            <div class="reply-section">
+                <label for="reply-input" class="reply-prompt" id="modal-question">
+                    ¿Qué me cuentas sobre esto, MeryFusi?
+                </label>
+                <form id="reply-form">
+                    <textarea 
+                        id="reply-input" 
+                        rows="3" 
+                        placeholder="Escribe aquí tu respuesta para tu hermana Emily..." 
+                        required></textarea>
+                    <div class="reply-actions">
+                        <span class="save-status" id="save-status"></span>
+                        <button type="submit" class="send-btn" id="send-btn">
+                            Enviar respuesta a Emily 💌
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                Con todo mi cariño y protección, tu hermana <strong>Emily</strong> ❤️
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
